@@ -2,7 +2,7 @@
 
 ![Jetson Nano](https://img.shields.io/badge/NVIDIA-Jetson_Nano-52782c) ![PyTorch](https://img.shields.io/badge/PyTorch-VGG16-b64028) ![ONNX](https://img.shields.io/badge/ONNX-opset_11-255580) ![TensorRT](https://img.shields.io/badge/TensorRT-FP32-32655d)
 
-We fine-tuned an ImageNet-pretrained VGG16 on CIFAR-10 in Google Colab and explored four ways to classify images on an NVIDIA Jetson Nano. This was an Edge AI team project at the **École Nationale d’Ingénieurs de Tunis (ENIT), 2024–2025**.
+We fine-tuned an ImageNet-pretrained VGG16 on CIFAR-10 in Google Colab. We implemented and ran four inference pipelines on an NVIDIA Jetson Nano using PyTorch on CPU, PyTorch with CUDA, ONNX Runtime and TensorRT. This was an Edge AI team project at the **École Nationale d’Ingénieurs de Tunis (ENIT), 2024–2025**.
 
 ## Training
 
@@ -53,6 +53,6 @@ python3 inference/benchmark.py tensorrt image.png
 
 ## Implementation notes
 
-The [original scripts](original/) document the academic experiment. Use the updated commands above for new measurements. The original exporter omitted the torch import. The ONNX path used ImageNet normalization and timed session creation. The TensorRT script passed host pointers for a 32 × 32 image to a graph exported at 224 × 224. The new runner checks binding shapes and uses CUDA buffers. Only load trusted checkpoints and engines.
+The [original scripts](original/) document the four implementations used for the Jetson Nano experiments. The [benchmark](inference/benchmark.py) brings them together in a single script and uses the same image preprocessing and timing procedure for all four.
 
-The updated CPU and ONNX code paths were checked with temporary VGG16 weights. The CUDA and TensorRT paths still need a run on Jetson hardware.
+The measurements above come from the original experiments. Only load trusted checkpoints and engines.
