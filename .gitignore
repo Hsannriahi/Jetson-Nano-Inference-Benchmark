@@ -1,0 +1,11 @@
+data/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.pdf
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+.venv/
